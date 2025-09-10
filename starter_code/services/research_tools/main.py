@@ -1,7 +1,7 @@
 """
 Research Tool Service
 
-TODO: Implement the MCP-compliant tool service that provides research capabilities.
+This is a template - feel free to completely rewrite or restructure as needed.
 This service exposes tools via MCP protocol for agents to use.
 """
 
@@ -64,4 +64,4 @@ async def execute_tool(tool_name: str, request: Dict[str, Any]):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8002)
+    uvicorn.run(app, host="0.0.0.0", port=8001)

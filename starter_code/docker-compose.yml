@@ -1,52 +1,23 @@
 version: '3.8'
 
 services:
-  # Research Tool Service - provides MCP-compliant research tools
-  tool-service:
-    build:
-      context: ./services/research_tools
-      dockerfile: Dockerfile
+  # Research Tool Service (Port 8001)
+  research-tools:
+    build: ./services/research_tools
     ports:
       - "8001:8001"
     environment:
-      # Add your environment variables here
-      # - OPENAI_API_KEY=${OPENAI_API_KEY}
-      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - PYTHONPATH=/app
     volumes:
-      # Development mode - mount code for live reloading
-      - ./services/research_tools:/app/service
-      - ./libs/common:/app/common
-      - ./data:/app/data  # Mount mock data
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001", "--reload"]
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8001/"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      - ./data:/app/data
 
-  # Research Agent - orchestrates tool calls to fulfill research requests  
+  # Research Agent Service (Port 8000)  
   research-agent:
-    build:
-      context: ./services/research_agent
-      dockerfile: Dockerfile
+    build: ./services/research_agent
     ports:
       - "8000:8000"
     environment:
-      # Add your environment variables here
-      # - OPENAI_API_KEY=${OPENAI_API_KEY}
-      # - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - PYTHONPATH=/app
-      - TOOL_SERVICE_URL=http://tool-service:8001
-    volumes:
-      # Development mode - mount code for live reloading
-      - ./services/research_agent:/app/service
-      - ./libs/common:/app/common
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+      - TOOL_SERVICE_URL=http://research-tools:8001
     depends_on:
-      - tool-service
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      - research-tools

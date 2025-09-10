@@ -1,7 +1,7 @@
 """
 Research Agent
 
-TODO: Implement the intelligent research agent that orchestrates tool calls.
+This is a template - feel free to completely rewrite or restructure as needed.
 This agent receives natural language research requests and uses the tool service
 to gather and synthesize information.
 """
@@ -26,7 +26,6 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # TODO: Configure your LLM client (OpenAI, Anthropic, local model, etc.)
-# Consider using BAML-py for structured prompting
 
 # Tool service configuration
 TOOL_SERVICE_URL = "http://localhost:8001"  # Adjust based on your setup

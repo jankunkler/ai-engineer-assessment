@@ -13,7 +13,7 @@ COPY ../libs/common /app/common
 COPY . .
 
 # Expose port
-EXPOSE 8002
+EXPOSE 8001
 
 # Run the application
 CMD ["python", "main.py"]
